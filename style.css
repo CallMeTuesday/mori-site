@@ -1,0 +1,60 @@
+:root{
+  color-scheme:dark;
+  --bg:#262626; --ink:#fff; --soft:#c7c7cc;
+  --edge:clamp(20px,2.8vw,40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{color:var(--ink);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Corners. Each one starts on the same edge; links are 44 tall for fingers. */
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:0 max(var(--edge),env(safe-area-inset-right)) 0 max(var(--edge),env(safe-area-inset-left))}
+header{padding-top:max(var(--edge),env(safe-area-inset-top))}
+footer{padding-bottom:max(calc(var(--edge) - 12px),env(safe-area-inset-bottom));font-size:14px;color:var(--soft)}
+small{font-size:inherit;line-height:44px}
+nav{display:flex;gap:clamp(16px,2vw,28px)}
+nav a{line-height:44px;text-decoration:none}
+nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.logo,.logo img{display:block;border-radius:10px}
+.button{display:block;height:44px;padding:0 20px;border-radius:22px;background:#fff;color:#000;font-size:16px;font-weight:600;line-height:44px;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.button:hover{background:#e2e2e4}
+.download{position:relative}
+.download summary{list-style:none}
+.download summary::-webkit-details-marker{display:none}
+.download p{position:absolute;right:0;top:56px;width:264px;padding:14px 18px;border-radius:18px;background:#1c1c1e;box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.14);font-size:15px;line-height:1.45;text-wrap:balance}
+
+/* Home: one screen. --s is the skull's height, --cy the middle of the skull.
+   The picture is 952 x 1140 with a skull 1059 tall in it, a little up and left of its middle. */
+.home{--s:min(66vh,60vw);--cy:50vh;--h:100vh;height:var(--h);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+@supports (height:1svh){.home{--s:min(66svh,60vw);--cy:50svh;--h:100svh}}
+.home header,.home footer{position:relative;z-index:2}
+.home main{position:absolute;inset:0;touch-action:pinch-zoom}
+.skull{position:absolute;left:50%;top:var(--cy);width:calc(var(--s)*.899);aspect-ratio:952/1140;transform:translate(calc(-50% + var(--s)*.0109),calc(-50% + var(--s)*.025))}
+.skull img,.skull canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
+.words{position:absolute;z-index:1;right:calc(50% + var(--s)*.215 + 28px);bottom:calc(var(--h) - var(--cy) - var(--s)*.5);width:max-content;max-width:min(270px,calc(50vw - var(--s)*.215 - 28px - var(--edge)))}
+h1{font-size:clamp(30px,3.4vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.022em}
+.words p{margin-top:10px;font-size:clamp(17px,1.5vw,21px);line-height:1.35;color:#e5e5ea;text-wrap:balance}
+
+/* Taller than wide: the words go under the skull. */
+@media (max-aspect-ratio:1/1){
+  .home{--room:calc(var(--h) - 292px);--s:min(104vw,var(--room));--cy:calc(92px + var(--room)/2)}
+  .words{right:var(--edge);bottom:auto;left:var(--edge);top:calc(var(--cy) + var(--s)*.5 + 20px);width:auto;max-width:none}
+}
+@media (max-aspect-ratio:1/1) and (min-width:700px){
+  .home{--s:min(86vw,calc(var(--room)*.94))}
+  .words{left:calc(50% - var(--s)*.403)}
+  h1{font-size:44px}.words p{font-size:21px}
+}
+
+/* Terms, privacy, contact */
+.page{min-height:100vh;display:flex;flex-direction:column}
+.page main{flex:1;width:100%;max-width:calc(640px + 2*var(--edge));padding:48px var(--edge) 64px;margin:0 auto}
+.page h1{font-size:clamp(32px,5vw,44px);margin-bottom:8px}
+.page h2{font-size:19px;line-height:1.35;margin:32px 0 6px}
+.page main p{color:#e5e5ea}
+.page main p + p{margin-top:12px}
+.page .date{color:var(--soft);font-size:15px}
+.page nav [aria-current]{color:#fff;text-decoration:underline;text-underline-offset:4px}

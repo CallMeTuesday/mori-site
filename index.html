@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mori: skull reference for drawing</title>
+<meta name="description" content="Meet Mori. Your reference anatomy in your pocket.">
+<!-- Remove this line when the site moves to its own address. -->
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#262626">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meet Mori">
+<meta property="og:description" content="Your reference anatomy in your pocket.">
+<!-- Share pictures need a full address. Change this one when the site moves. -->
+<meta property="og:image" content="https://callmetuesday.github.io/mori-site/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A human skull, turned to the right, on dark gray">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css?v=1">
+<script src="skull.js?v=1" defer></script>
+</head>
+<body class="home">
+<header>
+  <a class="logo" href="./" aria-label="Mori"><img src="logo.svg" width="44" height="44" alt=""></a>
+  <!-- When the app is out, replace the next line with: <a class="button" href="STORE LINK">Download</a> -->
+  <details class="download"><summary class="button">Download</summary><p>Mori isn’t on the App Store yet. It’s being made for iPhone and iPad.</p></details>
+</header>
+<main>
+  <div class="skull" id="skull">
+    <picture>
+      <source srcset="skull/3-5.avif" type="image/avif">
+      <img src="skull/rest.webp" width="952" height="1140" alt="A human skull, turned slightly to the right and lit from the upper right" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="words">
+    <h1>Meet Mori</h1>
+    <p>Your reference anatomy in your pocket.</p>
+  </div>
+</main>
+<footer>
+  <small>© 2026 Mori</small>
+  <nav aria-label="Site"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav>
+</footer>
+</body>
+</html>
