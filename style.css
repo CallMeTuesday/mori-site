@@ -1,3 +1,10 @@
+/* Texturina, SIL Open Font License: fonts/LICENSE.txt */
+@font-face{font-family:Texturina;font-weight:400;font-display:swap;src:url(fonts/texturina-400.woff2) format("woff2")}
+@font-face{font-family:Texturina;font-weight:600;font-display:swap;src:url(fonts/texturina-600.woff2) format("woff2")}
+@font-face{font-family:Texturina;font-weight:700;font-display:swap;src:url(fonts/texturina-700.woff2) format("woff2")}
+/* Georgia, resized to Texturina's widths and line positions, for the moment before Texturina loads. */
+@font-face{font-family:"Texturina stand-in";font-weight:400;src:local("Georgia");size-adjust:101%;ascent-override:124.8%;descent-override:29.7%;line-gap-override:0%}
+@font-face{font-family:"Texturina stand-in";font-weight:600 700;src:local("Georgia Bold"),local("Georgia-Bold");size-adjust:90%;ascent-override:140%;descent-override:33.3%;line-gap-override:0%}
 :root{
   color-scheme:dark;
   --bg:#262626; --ink:#fff; --soft:#c7c7cc;
@@ -5,7 +12,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{color:var(--ink);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:400 17px/1.5 Texturina,"Texturina stand-in",Georgia,serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 
@@ -21,7 +28,7 @@ nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 /* The picture has 6px of room beside the mark; this lines the mark itself up with the copyright. */
 .logo{display:block;margin-left:-6.2px;border-radius:10px}
 .logo img{display:block}
-.button{display:block;height:44px;padding:0 20px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #fff;color:#fff;font-size:16px;font-weight:600;line-height:44px;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.button{display:block;width:115.5px;height:44px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #fff;color:#fff;font-size:16px;font-weight:600;line-height:42px;text-align:center;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none}
 .download[open] .button{background:rgba(255,255,255,.14)}
 @media (hover:hover) and (pointer:fine){.button:hover,.download[open] .button:hover{background:#fff;color:#000}}
 .button:active,.download[open] .button:active{background:#d1d1d6;color:#000}
@@ -40,26 +47,26 @@ nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .home main{position:absolute;inset:0;touch-action:pinch-zoom}
 .skull{position:absolute;left:50%;top:var(--cy);width:calc(var(--s)*.899);aspect-ratio:952/1140;transform:translate(calc(-50% + var(--s)*.0109),calc(-50% + var(--s)*.025))}
 .skull img,.skull canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
-.words{position:absolute;z-index:1;right:calc(50% + var(--s)*.215 + 28px);bottom:calc(var(--h) - var(--cy) - var(--s)*.5);width:max-content;max-width:min(270px,calc(50vw - var(--s)*.215 - 28px - var(--edge)))}
-h1{font-size:clamp(30px,3.4vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.022em}
+.words{position:absolute;z-index:1;right:calc(50% + var(--s)*.215 + 28px);bottom:calc(var(--h) - var(--cy) - var(--s)*.5);width:min(270px,calc(50vw - var(--s)*.215 - 28px - var(--edge)))}
+h1{font-size:clamp(32.4px,3.67vw,51.8px);line-height:1.019;font-weight:700;letter-spacing:-.01em}
 .words p{margin-top:10px;font-size:clamp(17px,1.5vw,21px);line-height:1.35;color:#e5e5ea;text-wrap:balance}
 
 /* Taller than wide: the words go under the skull. */
 @media (max-aspect-ratio:1/1){
   .home{--room:calc(var(--h) - 292px);--s:min(104vw,var(--room));--cy:calc(92px + var(--room)/2)}
-  .words{right:var(--edge);bottom:auto;left:var(--edge);top:calc(var(--cy) + var(--s)*.5 + 20px);width:auto;max-width:none}
+  .words{right:var(--edge);bottom:auto;left:var(--edge);top:calc(var(--cy) + var(--s)*.5 + 20px);width:auto}
 }
 @media (max-aspect-ratio:1/1) and (min-width:700px){
   .home{--s:min(86vw,calc(var(--room)*.94))}
   .words{left:calc(50% - var(--s)*.403)}
-  h1{font-size:44px}.words p{font-size:21px}
+  h1{font-size:47.5px}.words p{font-size:21px}
 }
 
 /* Terms, privacy, contact */
 .page{min-height:100vh;display:flex;flex-direction:column}
 .page main{flex:1;width:100%;max-width:calc(640px + 2*var(--edge));padding:48px var(--edge) 64px;margin:0 auto}
-.page h1{font-size:clamp(32px,5vw,44px);margin-bottom:8px}
-.page h2{font-size:19px;line-height:1.35;margin:32px 0 6px}
+.page h1{font-size:clamp(34.6px,5.4vw,47.5px);margin-bottom:8px}
+.page h2{font-size:19px;font-weight:600;line-height:1.35;margin:32px 0 6px}
 .page main p{color:#e5e5ea}
 .page main p + p{margin-top:12px}
 .page .date{color:var(--soft);font-size:15px}
