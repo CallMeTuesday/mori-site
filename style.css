@@ -62,6 +62,16 @@ h1{font-size:clamp(32.4px,3.67vw,51.8px);line-height:1.019;font-weight:700;lette
   h1{font-size:47.5px}.words p{font-size:21px}
 }
 
+/* Wide windows, except landscape phones: the words sit further left with a larger heading.
+   Position and heading size are shares of the skull's height (--s), so the layout holds at every size.
+   The heading (--t) is never smaller than 32.4 to 51.8px unless it would crowd the jaw, and the words never pass the left edge. */
+@media (orientation:landscape) and (min-height:500px){
+  .words{--t:min(max(clamp(32.4px,3.67vw,51.8px),calc(var(--s)*.1146)),calc((50vw - var(--s)*.229 - var(--edge) - 56px)/4.7));
+    left:max(var(--edge),min(calc(50vw - var(--s)*1.082),calc(50vw - var(--s)*.229 - 72px - var(--t)*4.7)));right:auto;width:max-content}
+  .home h1{font-size:var(--t);margin-left:-.03em}
+  .home .words p{margin-top:calc(var(--s)*.0105)}
+}
+
 /* Terms, privacy, contact */
 .page{min-height:100vh;display:flex;flex-direction:column}
 .page main{flex:1;width:100%;max-width:calc(640px + 2*var(--edge));padding:48px var(--edge) 64px;margin:0 auto}
