@@ -25,8 +25,8 @@
 <link rel="preload" href="fonts/texturina-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/texturina-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/texturina-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
-<script src="skull.js?v=1" defer></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="skull.js?v=2" defer></script>
 </head>
 <body class="home">
 <header>
@@ -36,14 +36,19 @@
 </header>
 <main>
   <div class="skull" id="skull">
-    <picture>
+    <div class="look" id="male"><picture>
       <source srcset="skull/3-5.avif" type="image/avif">
       <img src="skull/rest.webp" width="952" height="1140" alt="A human skull, turned slightly to the right and lit from the upper right" fetchpriority="high">
-    </picture>
+    </picture></div>
   </div>
   <div class="words">
     <h1>Meet Mori</h1>
     <p>Anatomy in your pocket</p>
+    <fieldset class="pick" disabled>
+      <legend>Skull</legend>
+      <label><input type="radio" name="skull" value="male" autocomplete="off" checked><img src="skull/male-small.webp" width="34" height="34" alt="">Male</label>
+      <label><input type="radio" name="skull" value="female" autocomplete="off"><img src="skull/female-small.webp" width="34" height="34" alt="">Female</label>
+    </fieldset>
   </div>
 </main>
 <footer>
