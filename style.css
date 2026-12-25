@@ -75,14 +75,16 @@ h1{font-size:clamp(32.4px,3.67vw,51.8px);line-height:1.019;font-weight:700;lette
 /* Which skull. The tagline stays where it was when there is room under it; on low windows the words move up. */
 .pick{border:0;margin-top:14px;width:max-content;height:56px;padding:6px;display:flex;gap:4px;border-radius:28px;background:rgba(28,28,30,.72);box-shadow:0 10px 40px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.12)}
 .pick:disabled{visibility:hidden}
-.pick legend,.pick input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pick legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pick label{display:flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 5px;border-radius:22px;font-size:16px;font-weight:600;line-height:42px;cursor:pointer;user-select:none;-webkit-user-select:none;position:relative}
 .pick img{display:block;width:34px;height:34px;border-radius:50%;background:#5a5a5a}
-.pick :checked+img{box-shadow:0 0 0 2px #1f1f21,0 0 0 4px #fff}
+/* The ring is the radio button itself, on its own layer, only shown or hidden. As a shadow around the picture, pieces of it stayed behind on an iPhone. */
+.pick input{appearance:none;-webkit-appearance:none;position:absolute;left:1px;top:1px;width:42px;height:42px;margin:0;border:2px solid #fff;border-radius:50%;box-shadow:inset 0 0 0 2px #1f1f21;outline:0;opacity:0;will-change:opacity;pointer-events:none}
+.pick :checked{opacity:1}
 .pick label:has(:focus-visible){outline:2px solid #fff;outline-offset:0}
 @media (hover:hover) and (pointer:fine){.pick label:hover{background:rgba(255,255,255,.14)}}
 .pick label:active{background:rgba(255,255,255,.22)}
-@media (forced-colors:active){.pick{outline:1px solid}.pick :checked+img{outline:3px solid Highlight}}
+@media (forced-colors:active){.pick{outline:1px solid}.pick input{left:2px;top:2px;width:40px;height:40px;border:3px solid Highlight}}
 .words{--foot:calc(44px + max(var(--edge) - 12px,env(safe-area-inset-bottom)));bottom:max(calc(var(--h) - var(--cy) - var(--s)*.5 - 70px),calc(var(--foot) + 8px))}
 @media (max-aspect-ratio:1/1){
   .home{--room:calc(var(--h) - 308px)}
